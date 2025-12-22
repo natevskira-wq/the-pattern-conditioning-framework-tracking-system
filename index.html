@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pattern Conditioning Framework</title>
     <style>
-        /* --- THEME VARIABLES (Default: Light) --- */
+        /* --- THEME VARIABLES --- */
         :root {
             --bg-color: #f3f4f6;
             --card-bg: #ffffff;
@@ -19,66 +19,11 @@
             --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        /* --- THEME DEFINITIONS --- */
-        body[data-theme="dark"] {
-            --bg-color: #111827;
-            --card-bg: #1f2937;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border: #374151;
-            --primary: #6366f1;
-        }
-
-        body[data-theme="cyberpunk"] {
-            --bg-color: #050505;
-            --card-bg: #111111;
-            --text-main: #00ff41;
-            --text-muted: #008f11;
-            --border: #333333;
-            --primary: #d946ef;
-            --success: #00ff41;
-            --warning: #facc15;
-            --danger: #ff003c;
-            --font-main: 'Courier New', Courier, monospace;
-        }
-
-        body[data-theme="sports"] {
-            --bg-color: #e2e8f0;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border: #cbd5e1;
-            --primary: #2563eb;
-            --success: #16a34a;
-            --warning: #ea580c;
-            --danger: #dc2626;
-            --font-main: 'Arial Black', sans-serif;
-        }
-
-        body[data-theme="academia"] {
-            --bg-color: #f5f5dc;
-            --card-bg: #fffbf0;
-            --text-main: #2c1810;
-            --text-muted: #8b5e3c;
-            --border: #d4c5b0;
-            --primary: #800020;
-            --success: #2e5902;
-            --warning: #b45309;
-            --danger: #991b1b;
-            --font-main: 'Georgia', serif;
-        }
-
-        body[data-theme="lofi"] {
-            --bg-color: #f3e8ff;
-            --card-bg: #ffffff;
-            --text-main: #4c1d95;
-            --text-muted: #8b5cf6;
-            --border: #e9d5ff;
-            --primary: #14b8a6;
-            --success: #34d399;
-            --warning: #fbbf24;
-            --danger: #f472b6;
-        }
+        body[data-theme="dark"] { --bg-color: #111827; --card-bg: #1f2937; --text-main: #f3f4f6; --text-muted: #9ca3af; --border: #374151; --primary: #6366f1; }
+        body[data-theme="cyberpunk"] { --bg-color: #050505; --card-bg: #111111; --text-main: #00ff41; --text-muted: #008f11; --border: #333333; --primary: #d946ef; --success: #00ff41; --warning: #facc15; --danger: #ff003c; --font-main: 'Courier New', Courier, monospace; }
+        body[data-theme="sports"] { --bg-color: #e2e8f0; --card-bg: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border: #cbd5e1; --primary: #2563eb; --success: #16a34a; --warning: #ea580c; --danger: #dc2626; --font-main: 'Arial Black', sans-serif; }
+        body[data-theme="academia"] { --bg-color: #f5f5dc; --card-bg: #fffbf0; --text-main: #2c1810; --text-muted: #8b5e3c; --border: #d4c5b0; --primary: #800020; --success: #2e5902; --warning: #b45309; --danger: #991b1b; --font-main: 'Georgia', serif; }
+        body[data-theme="lofi"] { --bg-color: #f3e8ff; --card-bg: #ffffff; --text-main: #4c1d95; --text-muted: #8b5cf6; --border: #e9d5ff; --primary: #14b8a6; --success: #34d399; --warning: #fbbf24; --danger: #f472b6; }
         
         * { box-sizing: border-box; font-family: var(--font-main); }
         body { background-color: var(--bg-color); color: var(--text-main); margin: 0; padding: 20px; transition: background 0.3s, color 0.3s; }
@@ -89,11 +34,12 @@
         
         /* Components */
         .card { background: var(--card-bg); border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid var(--border); margin-bottom: 20px; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .btn { cursor: pointer; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: opacity 0.2s; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .btn { cursor: pointer; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: opacity 0.2s; white-space: nowrap; }
         .btn:hover { opacity: 0.9; }
         .btn-primary { background: var(--primary); color: white; }
         .btn-danger { background: var(--danger); color: white; }
+        .btn-warning { background: var(--warning); color: #111; }
         .btn-icon { background: transparent; color: var(--text-muted); font-size: 1.2rem; }
 
         /* Timer */
@@ -104,9 +50,7 @@
 
         /* Student Card */
         .student-row { display: flex; flex-direction: column; gap: 10px; padding: 15px; border-left: 4px solid var(--primary); background: var(--card-bg); margin-bottom: 10px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: all 0.2s; }
-        
         .student-row.frozen { opacity: 0.6; border-left-color: var(--danger); }
-        
         .student-header { display: flex; justify-content: space-between; align-items: center; }
         .score-badge { font-size: 1.5rem; font-weight: bold; }
         .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; }
@@ -120,11 +64,20 @@
         input, select { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main); padding: 8px; border-radius: 6px; width: 100%; }
         select:focus { outline: 2px solid var(--primary); }
 
+        /* Tables (History) */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        th { text-align: left; border-bottom: 2px solid var(--border); padding: 8px; color: var(--text-muted); }
+        td { border-bottom: 1px solid var(--border); padding: 8px; }
+
         /* Utils */
         .hidden { display: none; }
         .text-green { color: var(--success); }
         .text-red { color: var(--danger); }
         .text-yellow { color: var(--warning); }
+        
+        /* Modals */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 100; }
+        .modal-content { width: 500px; max-width: 95%; max-height: 90vh; overflow-y: auto; }
     </style>
 </head>
 <body>
@@ -132,11 +85,10 @@
     <div class="header">
         <div>
             <h1 style="margin:0; font-size:1.5rem;">Pattern Framework</h1>
-            <span id="weekDisplay" style="color:var(--text-muted); font-size:0.9rem;">Week 1</span>
+            <span id="weekDisplay" style="color:var(--text-muted); font-size:0.9rem;">Week 1 | Day 1</span>
         </div>
-        <div style="display:flex; gap:10px; align-items: center;">
+        <div style="display:flex; gap:10px; align-items: center; flex-wrap: wrap;">
             
-            <!-- THEME SELECTOR -->
             <select id="themeSelector" onchange="changeTheme(this.value)" style="width: 140px; cursor: pointer;">
                 <option value="light">☀️ Light</option>
                 <option value="dark">🌑 Dark Mode</option>
@@ -147,7 +99,10 @@
             </select>
 
             <button class="btn btn-primary" onclick="document.getElementById('studentModal').style.display='flex'">+ Students</button>
-            <button class="btn btn-danger" onclick="resetWeek()">Reset Week</button>
+            
+            <!-- NEW BUTTONS -->
+            <button class="btn btn-warning" onclick="finishDay()">🌙 End Day</button>
+            <button class="btn btn-danger" onclick="finishWeek()">📅 End Week</button>
         </div>
     </div>
 
@@ -185,7 +140,7 @@
         <!-- MIDDLE: Scoring -->
         <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px;">
-                <h2 style="margin:0;">Class Scoreboard</h2>
+                <h2 style="margin:0;">Today's Session</h2>
                 <small style="color:var(--text-muted)">Max: 100pts</small>
             </div>
             <div id="studentList">
@@ -196,7 +151,7 @@
         <!-- RIGHT: Leaderboards -->
         <div>
             <div class="card">
-                <h3 style="margin:0 0 10px 0; color:var(--warning); display:flex; align-items:center; gap:5px;">🏆 Top Scores</h3>
+                <h3 style="margin:0 0 10px 0; color:var(--warning); display:flex; align-items:center; gap:5px;">🏆 Weekly Top (All Days)</h3>
                 <div id="lb-top"></div>
             </div>
             <div class="card">
@@ -204,15 +159,17 @@
                 <div id="lb-imp"></div>
             </div>
             <div class="card">
-                <h3 style="margin:0 0 10px 0; color:var(--danger); display:flex; align-items:center; gap:5px;">⚡ Fastest</h3>
+                <h3 style="margin:0 0 10px 0; color:var(--danger); display:flex; align-items:center; gap:5px;">⚡ Fastest (Today)</h3>
                 <div id="lb-fast"></div>
             </div>
         </div>
     </div>
 
-    <!-- ADD STUDENT MODAL -->
-    <div id="studentModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:100;">
-        <div class="card" style="width:400px; max-width:90%;">
+    <!-- MODALS -->
+    
+    <!-- Add Student -->
+    <div id="studentModal" class="modal-overlay">
+        <div class="card modal-content">
             <h2>Manage Students</h2>
             <input type="text" id="newStudentName" placeholder="Enter Nickname" style="margin-bottom:10px;">
             <button class="btn btn-primary" style="width:100%; margin-bottom:20px;" onclick="addStudent()">Add Student</button>
@@ -223,13 +180,27 @@
         </div>
     </div>
 
+    <!-- History View -->
+    <div id="historyModal" class="modal-overlay">
+        <div class="card modal-content">
+            <h2 id="historyName">Student History</h2>
+            <div style="max-height:300px; overflow-y:auto;">
+                <table id="historyTable">
+                    <thead><tr><th>Date</th><th>Week</th><th>Score</th></tr></thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+            <button class="btn" style="width:100%; margin-top:20px; background:var(--border);" onclick="document.getElementById('historyModal').style.display='none'">Close</button>
+        </div>
+    </div>
+
     <script>
-        // --- DATA & CONFIG ---
+        // --- CONFIG ---
         const PHASES = [
-            { name: "Pattern Recognition", time: 600, color: "#a855f7" }, // 10m
-            { name: "Deep Focus", time: 1500, color: "#3b82f6" },       // 25m
-            { name: "Timed Competition", time: 900, color: "#ef4444" },  // 15m
-            { name: "Correction", time: 600, color: "#10b981" }          // 10m
+            { name: "Pattern Recognition", time: 600, color: "#a855f7" },
+            { name: "Deep Focus", time: 1500, color: "#3b82f6" },
+            { name: "Timed Competition", time: 900, color: "#ef4444" },
+            { name: "Correction", time: 600, color: "#10b981" }
         ];
 
         const SECTIONS = [
@@ -244,24 +215,24 @@
             { id: 9, name: 'Writing', tip: 'Simple sentences. 1 Idea per sentence.' }
         ];
 
-        // --- STATE ---
-        let state = JSON.parse(localStorage.getItem('pcf_state')) || {
+        // --- STATE & MIGRATION ---
+        let state = JSON.parse(localStorage.getItem('pcf_state_v2')) || {
             students: [],
             week: 1,
-            scores: {}, 
+            day: 1, // New: Day tracker
+            scores: {}, // Current Session only
             theme: 'light'
         };
 
-        let timer = {
-            phase: 0,
-            timeLeft: PHASES[0].time,
-            active: false,
-            interval: null
-        };
+        // Ensure legacy data has new fields
+        state.students.forEach(s => {
+            if(!s.dailyLogs) s.dailyLogs = [];
+            if(typeof s.weeklyCurrent === 'undefined') s.weeklyCurrent = 0;
+        });
+
+        let timer = { phase: 0, timeLeft: PHASES[0].time, active: false, interval: null };
 
         // --- INIT ---
-        
-        // Apply saved theme immediately
         document.body.setAttribute('data-theme', state.theme || 'light');
         document.getElementById('themeSelector').value = state.theme || 'light';
 
@@ -276,13 +247,12 @@
         render();
         setInterval(renderTimer, 1000); 
 
-        // --- ACTIONS ---
+        // --- CORE ACTIONS ---
         function save() {
-            localStorage.setItem('pcf_state', JSON.stringify(state));
+            localStorage.setItem('pcf_state_v2', JSON.stringify(state));
             render();
         }
 
-        // NEW: Theme Changer Function
         function changeTheme(themeName) {
             state.theme = themeName;
             document.body.setAttribute('data-theme', themeName);
@@ -293,7 +263,15 @@
             const name = document.getElementById('newStudentName').value;
             if(!name) return;
             const id = Date.now().toString();
-            state.students.push({ id, name, history: [], frozen: false, pb: 0 });
+            state.students.push({ 
+                id, 
+                name, 
+                history: [],      // Weekly totals archive
+                dailyLogs: [],    // Granular history
+                weeklyCurrent: 0, // Accumulated score this week
+                frozen: false, 
+                pb: 0 
+            });
             state.scores[id] = {A:0, B:0, C:0, D:0};
             document.getElementById('newStudentName').value = '';
             save();
@@ -302,14 +280,10 @@
 
         function updateScore(id, phase, points, absolute = false) {
             if(state.students.find(s=>s.id === id).frozen) return;
-            
             const s = state.scores[id] || {A:0, B:0, C:0, D:0};
             
-            if(absolute) {
-                s[phase] = points;
-            } else {
-                s[phase] = (s[phase] || 0) + points;
-            }
+            if(absolute) s[phase] = points;
+            else s[phase] = (s[phase] || 0) + points;
 
             // Caps
             if(phase === 'A' && s.A > 20) s.A = 20;
@@ -328,320 +302,259 @@
             save();
         }
 
-        function resetWeek() {
-            if(!confirm("Archive scores and start new week?")) return;
-            
+        // --- NEW: END DAY LOGIC ---
+        function finishDay() {
+            if(!confirm(`Finish Day ${state.day}? This will add today's scores to the Weekly Total and reset the board for tomorrow.`)) return;
+
+            const dateStr = new Date().toLocaleDateString();
+
             state.students.forEach(s => {
-                const total = (state.scores[s.id]?.A||0) + (state.scores[s.id]?.B||0) + (state.scores[s.id]?.C||0) + (state.scores[s.id]?.D||0);
-                s.history.push(total);
-                if(total > s.pb) s.pb = total;
+                const sc = state.scores[s.id] || {A:0,B:0,C:0,D:0};
+                const dayTotal = sc.A + sc.B + sc.C + sc.D;
+
+                // 1. Log the day
+                s.dailyLogs.push({
+                    date: dateStr,
+                    week: state.week,
+                    day: state.day,
+                    score: dayTotal,
+                    breakdown: {...sc}
+                });
+
+                // 2. Add to weekly accumulator
+                s.weeklyCurrent = (s.weeklyCurrent || 0) + dayTotal;
+
+                // 3. Update PB if today was a record day? 
+                // (Usually PB is per single session, so yes)
+                if(dayTotal > s.pb) s.pb = dayTotal;
             });
-            
+
+            // 4. Reset Session Scores, Increment Day
             state.scores = {};
             state.students.forEach(s => state.scores[s.id] = {A:0,B:0,C:0,D:0});
+            state.day++;
+            
+            save();
+            alert("Day Saved! Scores added to Weekly Total.");
+        }
+
+        // --- NEW: END WEEK LOGIC ---
+        function finishWeek() {
+            if(!confirm(`Finish Week ${state.week}? This will archive all weekly totals and reset everything for Week ${state.week + 1}.`)) return;
+
+            state.students.forEach(s => {
+                // Archive the accumulated weekly score
+                s.history.push({ week: state.week, score: s.weeklyCurrent });
+                // Reset accumulator
+                s.weeklyCurrent = 0;
+            });
+
             state.week++;
+            state.day = 1;
+            state.scores = {};
+            state.students.forEach(s => state.scores[s.id] = {A:0,B:0,C:0,D:0});
+            
             save();
         }
 
-        // --- DOWNLOAD CARD FEATURE ---
+        // --- HISTORY VIEW ---
+        function showHistory(id) {
+            const s = state.students.find(x => x.id === id);
+            document.getElementById('historyName').innerText = `${s.name}'s History`;
+            const tbody = document.getElementById('historyBody');
+            tbody.innerHTML = '';
+
+            // Combine daily logs sorted by newest first
+            const logs = [...s.dailyLogs].reverse();
+            
+            if(logs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3">No history yet.</td></tr>';
+            } else {
+                logs.forEach(log => {
+                    const row = `<tr>
+                        <td>${log.date}</td>
+                        <td>W${log.week} D${log.day}</td>
+                        <td><b>${log.score}</b> <span style="font-size:0.8em; color:gray">(${log.breakdown.A}/${log.breakdown.B}/${log.breakdown.C}/${log.breakdown.D})</span></td>
+                    </tr>`;
+                    tbody.innerHTML += row;
+                });
+            }
+            document.getElementById('historyModal').style.display = 'flex';
+        }
+
+        // --- DOWNLOAD CARD (Updated logic) ---
         function downloadCard(studentId) {
             const student = state.students.find(s => s.id === studentId);
             const scores = state.scores[studentId] || {A:0, B:0, C:0, D:0};
-            const currentTotal = scores.A + scores.B + scores.C + scores.D;
             
-            const historySum = student.history.reduce((a, b) => a + b, 0);
-            const weeklyTotal = currentTotal + historySum; 
+            const todayTotal = scores.A + scores.B + scores.C + scores.D;
+            // Weekly Total = Accumulated Previous Days + Today
+            const weeklyTotal = (student.weeklyCurrent || 0) + todayTotal;
 
-            // Create Canvas
             const canvas = document.createElement('canvas');
             canvas.width = 600;
             canvas.height = 450;
             const ctx = canvas.getContext('2d');
 
-            // --- DRAWING ---
+            // BG
+            ctx.fillStyle = "#1f2937"; ctx.fillRect(0, 0, 600, 450);
             
-            // Background
-            ctx.fillStyle = "#1f2937"; 
-            ctx.fillRect(0, 0, 600, 450);
-            
-            // Header Bar
-            ctx.fillStyle = "#111827"; 
-            ctx.fillRect(0, 0, 600, 80);
+            // Header
+            ctx.fillStyle = "#111827"; ctx.fillRect(0, 0, 600, 80);
+            ctx.fillStyle = "#a855f7"; ctx.font = "bold 16px Arial"; ctx.fillText("PATTERN CONDITIONING FRAMEWORK", 20, 30);
+            ctx.fillStyle = "#9ca3af"; ctx.font = "14px Arial"; 
+            ctx.fillText(new Date().toLocaleDateString() + ` | Week ${state.week}`, 20, 55);
 
-            // App Title
-            ctx.fillStyle = "#a855f7"; 
-            ctx.font = "bold 16px Arial";
-            ctx.fillText("PATTERN CONDITIONING FRAMEWORK", 20, 30);
-            
-            // Date
-            ctx.fillStyle = "#9ca3af";
-            ctx.font = "14px Arial";
-            const dateStr = new Date().toLocaleDateString();
-            ctx.fillText(dateStr, 20, 55);
+            // Name
+            ctx.fillStyle = "#ffffff"; ctx.font = "bold 40px Arial"; ctx.fillText(student.name, 20, 130);
 
-            // Student Name
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 40px Arial";
-            ctx.fillText(student.name, 20, 130);
-
-            // Main Score Circle
-            ctx.beginPath();
-            ctx.arc(500, 100, 70, 0, 2 * Math.PI);
-            ctx.fillStyle = currentTotal >= 70 ? "#064e3b" : currentTotal >= 50 ? "#78350f" : "#7f1d1d";
+            // Today's Score Circle
+            ctx.beginPath(); ctx.arc(500, 100, 70, 0, 2 * Math.PI);
+            ctx.fillStyle = todayTotal >= 70 ? "#064e3b" : todayTotal >= 50 ? "#78350f" : "#7f1d1d";
             ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = currentTotal >= 70 ? "#10b981" : currentTotal >= 50 ? "#f59e0b" : "#ef4444";
+            ctx.lineWidth = 4; ctx.strokeStyle = todayTotal >= 70 ? "#10b981" : todayTotal >= 50 ? "#f59e0b" : "#ef4444";
             ctx.stroke();
-
-            ctx.fillStyle = "#ffffff";
-            ctx.textAlign = "center";
-            ctx.font = "bold 50px Arial";
-            ctx.fillText(currentTotal, 500, 110);
-            ctx.font = "14px Arial";
-            ctx.fillText("TODAY", 500, 130);
+            ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.font = "bold 50px Arial"; ctx.fillText(todayTotal, 500, 110);
+            ctx.font = "14px Arial"; ctx.fillText("TODAY", 500, 130);
 
             // Stats Row
             ctx.textAlign = "left";
             ctx.fillStyle = "#374151"; 
-            ctx.fillRect(20, 160, 260, 60);
-            ctx.fillRect(300, 160, 260, 60);
+            ctx.fillRect(20, 160, 260, 60); ctx.fillRect(300, 160, 260, 60);
 
-            ctx.fillStyle = "#9ca3af";
-            ctx.font = "12px Arial";
-            ctx.fillText("WEEKLY TOTAL", 35, 185);
-            ctx.fillText("PERSONAL BEST", 315, 185);
+            ctx.fillStyle = "#9ca3af"; ctx.font = "12px Arial";
+            ctx.fillText("CURRENT WEEK TOTAL", 35, 185); ctx.fillText("PERSONAL BEST (DAY)", 315, 185);
 
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 24px Arial";
+            ctx.fillStyle = "#ffffff"; ctx.font = "bold 24px Arial";
             ctx.fillText(weeklyTotal + " pts", 35, 210);
-            ctx.fillText(Math.max(student.pb, currentTotal) + " pts", 315, 210);
+            ctx.fillText(Math.max(student.pb, todayTotal) + " pts", 315, 210);
 
-            // Breakdown Table
-            const startY = 250;
-            const lineHeight = 35;
-            ctx.font = "16px Arial";
-
-            ctx.fillStyle = "#6b7280";
-            ctx.fillText("PHASE & ACTIVITY", 20, startY);
-            ctx.fillText("POINTS EARNED", 400, startY);
+            // Breakdown
+            const startY = 250; ctx.font = "16px Arial";
+            ctx.fillStyle = "#6b7280"; ctx.fillText("TODAY'S BREAKDOWN", 20, startY); ctx.fillText("POINTS", 400, startY);
 
             const rows = [
-                { label: "Pattern Recognition", score: scores.A, color: "#a855f7" },
-                { label: "Deep Focus Accuracy", score: scores.B, color: "#3b82f6" },
-                { label: "Speed & Competition", score: scores.C, color: "#ef4444" },
-                { label: "Correction & Writing", score: scores.D, color: "#10b981" }
+                { l: "Pattern Recognition", s: scores.A, c: "#a855f7" },
+                { l: "Deep Focus Accuracy", s: scores.B, c: "#3b82f6" },
+                { l: "Speed & Competition", s: scores.C, c: "#ef4444" },
+                { l: "Correction & Writing", s: scores.D, c: "#10b981" }
             ];
 
-            rows.forEach((row, i) => {
-                const y = startY + 30 + (i * lineHeight);
-                
-                ctx.beginPath();
-                ctx.arc(25, y - 5, 5, 0, 2 * Math.PI);
-                ctx.fillStyle = row.color;
-                ctx.fill();
-
-                ctx.fillStyle = "#e5e7eb";
-                ctx.fillText(row.label, 40, y);
-                
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "bold 16px monospace";
-                ctx.fillText(row.score + " pts", 400, y);
-                ctx.font = "16px Arial"; 
+            rows.forEach((r, i) => {
+                const y = startY + 30 + (i * 35);
+                ctx.beginPath(); ctx.arc(25, y - 5, 5, 0, 2 * Math.PI); ctx.fillStyle = r.c; ctx.fill();
+                ctx.fillStyle = "#e5e7eb"; ctx.fillText(r.l, 40, y);
+                ctx.fillStyle = "#ffffff"; ctx.font = "bold 16px monospace"; ctx.fillText(r.s + " pts", 400, y); ctx.font = "16px Arial"; 
             });
 
-            ctx.fillStyle = "#374151";
-            ctx.fillRect(0, 410, 600, 40);
-            ctx.fillStyle = "#6b7280";
-            ctx.font = "italic 12px Arial";
-            ctx.textAlign = "center";
-            ctx.fillText("Competing with the test — and with your last score.", 300, 435);
+            ctx.fillStyle = "#374151"; ctx.fillRect(0, 410, 600, 40);
+            ctx.fillStyle = "#6b7280"; ctx.font = "italic 12px Arial"; ctx.textAlign = "center"; ctx.fillText("Competing with the test — and with your last score.", 300, 435);
 
             const link = document.createElement('a');
-            link.download = `${student.name}_score_card.png`;
-            link.href = canvas.toDataURL();
-            link.click();
+            link.download = `${student.name}_W${state.week}_D${state.day}.png`;
+            link.href = canvas.toDataURL(); link.click();
         }
 
-        // --- TIMER LOGIC ---
+        // --- TIMER & RENDERERS ---
         function toggleTimer() {
-            if(timer.active) {
-                clearInterval(timer.interval);
-                timer.active = false;
-                document.getElementById('timerBtn').innerText = "RESUME";
-                document.getElementById('timerBtn').style.background = "var(--warning)";
-            } else {
-                timer.interval = setInterval(() => {
-                    if(timer.timeLeft > 0) {
-                        timer.timeLeft--;
-                        renderTimerDisplay();
-                    } else {
-                        // Phase done
-                        clearInterval(timer.interval);
-                        timer.active = false;
-                        alert("Time's Up!");
-                    }
-                }, 1000);
-                timer.active = true;
-                document.getElementById('timerBtn').innerText = "PAUSE";
-                document.getElementById('timerBtn').style.background = "var(--danger)";
-            }
+            if(timer.active) { clearInterval(timer.interval); timer.active = false; document.getElementById('timerBtn').innerText = "RESUME"; document.getElementById('timerBtn').style.background = "var(--warning)"; } 
+            else { timer.interval = setInterval(() => { if(timer.timeLeft > 0) { timer.timeLeft--; renderTimerDisplay(); } else { clearInterval(timer.interval); timer.active = false; alert("Time's Up!"); } }, 1000); timer.active = true; document.getElementById('timerBtn').innerText = "PAUSE"; document.getElementById('timerBtn').style.background = "var(--danger)"; }
         }
 
         function setPhase(idx) {
-            clearInterval(timer.interval);
-            timer.active = false;
-            timer.phase = idx;
-            timer.timeLeft = PHASES[idx].time;
-            
-            // Visual updates
+            clearInterval(timer.interval); timer.active = false; timer.phase = idx; timer.timeLeft = PHASES[idx].time;
             const color = PHASES[idx].color;
             document.getElementById('timerCard').style.borderTopColor = color;
             document.getElementById('phaseName').innerText = `PHASE ${['A','B','C','D'][idx]}: ${PHASES[idx].name}`;
             document.getElementById('phaseName').style.color = color;
-            document.getElementById('timerBtn').innerText = "START";
-            document.getElementById('timerBtn').style.background = "var(--success)";
-            
-            document.querySelectorAll('.phase-tab').forEach((t, i) => {
-                t.classList.toggle('active', i === idx);
-                t.style.background = i === idx ? color : 'var(--border)';
-            });
-
-            renderTimerDisplay();
-            render(); 
+            document.getElementById('timerBtn').innerText = "START"; document.getElementById('timerBtn').style.background = "var(--success)";
+            document.querySelectorAll('.phase-tab').forEach((t, i) => { t.classList.toggle('active', i === idx); t.style.background = i === idx ? color : 'var(--border)'; });
+            renderTimerDisplay(); render(); 
         }
 
-        function nextPhase() {
-            if(timer.phase < 3) setPhase(timer.phase + 1);
-        }
+        function nextPhase() { if(timer.phase < 3) setPhase(timer.phase + 1); }
+        function renderTimerDisplay() { const m = Math.floor(timer.timeLeft / 60); const s = timer.timeLeft % 60; document.getElementById('timer').innerText = `${m}:${s<10?'0':''}${s}`; }
+        function updateSection() { const id = parseInt(document.getElementById('sectionSelect').value); const sec = SECTIONS.find(s => s.id === id); document.getElementById('tipText').innerText = sec ? sec.tip : ""; }
 
-        function renderTimerDisplay() {
-            const m = Math.floor(timer.timeLeft / 60);
-            const s = timer.timeLeft % 60;
-            document.getElementById('timer').innerText = `${m}:${s<10?'0':''}${s}`;
-        }
-
-        function updateSection() {
-            const id = parseInt(document.getElementById('sectionSelect').value);
-            const sec = SECTIONS.find(s => s.id === id);
-            document.getElementById('tipText').innerText = sec ? sec.tip : "";
-        }
-
-        // --- RENDERERS ---
         function render() {
-            document.getElementById('weekDisplay').innerText = `Week ${state.week}`;
+            document.getElementById('weekDisplay').innerText = `Week ${state.week} | Day ${state.day || 1}`;
             
-            const list = document.getElementById('studentList');
-            list.innerHTML = '';
+            const list = document.getElementById('studentList'); list.innerHTML = '';
 
-            // Render Students
             state.students.forEach(s => {
                 const sc = state.scores[s.id] || {A:0, B:0, C:0, D:0};
                 const total = sc.A + sc.B + sc.C + sc.D;
+                // Weekly total for display includes accumulated + today
+                const weekTotal = (s.weeklyCurrent || 0) + total;
                 const scoreColor = total >= 70 ? 'text-green' : total >= 50 ? 'text-yellow' : 'text-red';
                 
-                let controlsHtml = '';
-                const p = timer.phase; // 0=A, 1=B, 2=C, 3=D
-
+                let controlsHtml = ''; const p = timer.phase;
                 if(s.frozen) {
                     controlsHtml = `<div style="grid-column: 1 / -1; color: var(--danger); text-align:center; font-weight:bold;">FROZEN (Discipline)</div>`;
-                } else if(p === 0) { // A
-                    controlsHtml = `
-                        <button class="control-btn" style="background:#a855f7" onclick="updateScore('${s.id}','A',2)">+2 PATT</button>
-                        <button class="control-btn" style="background:#7e22ce" onclick="updateScore('${s.id}','A',1)">+1 SPEED</button>
-                        <div style="text-align:right; font-family:monospace; align-self:center">${sc.A}/20</div>
-                    `;
-                } else if(p === 1) { // B
-                    controlsHtml = `
-                        <button class="control-btn" style="background:#3b82f6" onclick="updateScore('${s.id}','B',2)">+2 CORR</button>
-                        <button class="control-btn" style="background:#1d4ed8" onclick="updateScore('${s.id}','B',1)">+1 HINT</button>
-                        <button class="control-btn" style="background:#ef4444" onclick="updateScore('${s.id}','B',-1)">-1</button>
-                        <div style="text-align:right; font-family:monospace; align-self:center">${sc.B}/40</div>
-                    `;
-                } else if(p === 2) { // C
-                    controlsHtml = `
-                        <button class="control-btn" style="background:#ef4444" onclick="updateScore('${s.id}','C',10, true)">TIME</button>
-                        <button class="control-btn" style="background:#b91c1c" onclick="updateScore('${s.id}','C',15, true)">EARLY</button>
-                        <button class="control-btn" style="background:#7f1d1d" onclick="updateScore('${s.id}','C',20, true)">FAST</button>
-                        <div style="text-align:right; font-family:monospace; align-self:center">${sc.C}/20</div>
-                    `;
-                } else if(p === 3) { // D
-                    controlsHtml = `
-                         <button class="control-btn" style="background:#10b981" onclick="updateScore('${s.id}','D',1)">+1 PT</button>
-                         <button class="control-btn" style="background:#059669" onclick="updateScore('${s.id}','D',5)">+5 PT</button>
-                         <div style="text-align:right; font-family:monospace; align-self:center">${sc.D}/20</div>
-                    `;
+                } else if(p === 0) {
+                    controlsHtml = `<button class="control-btn" style="background:#a855f7" onclick="updateScore('${s.id}','A',2)">+2 PATT</button><button class="control-btn" style="background:#7e22ce" onclick="updateScore('${s.id}','A',1)">+1 SPEED</button><div style="text-align:right; font-family:monospace; align-self:center">${sc.A}/20</div>`;
+                } else if(p === 1) {
+                    controlsHtml = `<button class="control-btn" style="background:#3b82f6" onclick="updateScore('${s.id}','B',2)">+2 CORR</button><button class="control-btn" style="background:#1d4ed8" onclick="updateScore('${s.id}','B',1)">+1 HINT</button><button class="control-btn" style="background:#ef4444" onclick="updateScore('${s.id}','B',-1)">-1</button><div style="text-align:right; font-family:monospace; align-self:center">${sc.B}/40</div>`;
+                } else if(p === 2) {
+                    controlsHtml = `<button class="control-btn" style="background:#ef4444" onclick="updateScore('${s.id}','C',10, true)">TIME</button><button class="control-btn" style="background:#b91c1c" onclick="updateScore('${s.id}','C',15, true)">EARLY</button><button class="control-btn" style="background:#7f1d1d" onclick="updateScore('${s.id}','C',20, true)">FAST</button><div style="text-align:right; font-family:monospace; align-self:center">${sc.C}/20</div>`;
+                } else if(p === 3) {
+                    controlsHtml = `<button class="control-btn" style="background:#10b981" onclick="updateScore('${s.id}','D',1)">+1 PT</button><button class="control-btn" style="background:#059669" onclick="updateScore('${s.id}','D',5)">+5 PT</button><div style="text-align:right; font-family:monospace; align-self:center">${sc.D}/20</div>`;
                 }
 
                 const row = document.createElement('div');
                 row.className = `student-row ${s.frozen ? 'frozen' : ''}`;
                 row.innerHTML = `
                     <div class="student-header">
-                        <div style="display:flex; align-items:center; gap:10px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
                             <strong>${s.name}</strong>
-                            <button onclick="toggleFreeze('${s.id}')" title="Freeze Score" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1rem;">
-                                ${s.frozen ? 'Unfreeze' : '❄️'}
-                            </button>
-                            <button onclick="downloadCard('${s.id}')" title="Download Card" style="background:none; border:none; cursor:pointer; font-size:1.2rem;">
-                                📸
-                            </button>
+                            <button onclick="toggleFreeze('${s.id}')" title="Freeze" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">${s.frozen ? 'Unfreeze' : '❄️'}</button>
+                            <button onclick="downloadCard('${s.id}')" title="Photo" style="background:none; border:none; cursor:pointer;">📸</button>
+                            <button onclick="showHistory('${s.id}')" title="History" style="background:none; border:none; cursor:pointer;">📜</button>
                         </div>
-                        <span class="score-badge ${scoreColor}">${total}</span>
+                        <div style="text-align:right">
+                            <span class="score-badge ${scoreColor}">${total}</span>
+                            <div style="font-size:0.7rem; color:var(--text-muted)">Week: ${weekTotal}</div>
+                        </div>
                     </div>
                     <div class="controls">${controlsHtml}</div>
                 `;
                 list.appendChild(row);
             });
 
-            renderLeaderboards();
-            renderManageList();
+            renderLeaderboards(); renderManageList();
         }
 
         function renderLeaderboards() {
-            // Calc Totals
-            const calc = s => (state.scores[s.id]?.A||0) + (state.scores[s.id]?.B||0) + (state.scores[s.id]?.C||0) + (state.scores[s.id]?.D||0);
-            
-            // 1. Top Scores
-            const top = [...state.students].sort((a,b) => calc(b) - calc(a)).slice(0,5);
-            document.getElementById('lb-top').innerHTML = top.map((s,i) => 
-                `<div class="lb-item"><span>${i+1}. ${s.name}</span><span class="lb-val">${calc(s)}</span></div>`
-            ).join('');
+            // Helper: Get Weekly Total (Accumulated + Today)
+            const getWk = s => (s.weeklyCurrent || 0) + ((state.scores[s.id]?.A||0) + (state.scores[s.id]?.B||0) + (state.scores[s.id]?.C||0) + (state.scores[s.id]?.D||0));
+            const getDay = s => ((state.scores[s.id]?.A||0) + (state.scores[s.id]?.B||0) + (state.scores[s.id]?.C||0) + (state.scores[s.id]?.D||0));
 
-            // 2. Most Improved
+            // 1. Top Scores (Weekly)
+            const top = [...state.students].sort((a,b) => getWk(b) - getWk(a)).slice(0,5);
+            document.getElementById('lb-top').innerHTML = top.map((s,i) => `<div class="lb-item"><span>${i+1}. ${s.name}</span><span class="lb-val">${getWk(s)}</span></div>`).join('');
+
+            // 2. Most Improved (vs last recorded week avg or just prev total)
+            // Simplified: Current Week Total vs Last Full Week Score
             const imp = [...state.students].map(s => {
-                const cur = calc(s);
-                const last = s.history.length ? s.history[s.history.length-1] : cur;
-                return { ...s, delta: cur - last };
+                const cur = getWk(s);
+                // Find last week's score from history
+                const lastEntry = s.history.length > 0 ? s.history[s.history.length-1] : { score: 0 };
+                const delta = cur - (lastEntry.score || 0);
+                return { ...s, delta };
             }).sort((a,b) => b.delta - a.delta).slice(0,5);
-            
-            document.getElementById('lb-imp').innerHTML = imp.map((s,i) => 
-                `<div class="lb-item"><span>${i+1}. ${s.name}</span><span class="lb-val text-green">+${s.delta}</span></div>`
-            ).join('');
+            document.getElementById('lb-imp').innerHTML = imp.map((s,i) => `<div class="lb-item"><span>${i+1}. ${s.name}</span><span class="lb-val text-green">${s.delta>0?'+':''}${s.delta}</span></div>`).join('');
 
-            // 3. Fastest (Phase C)
+            // 3. Fastest (Today's Phase C)
             const fast = [...state.students].sort((a,b) => (state.scores[b.id]?.C||0) - (state.scores[a.id]?.C||0)).slice(0,5);
-            document.getElementById('lb-fast').innerHTML = fast.map((s,i) => 
-                `<div class="lb-item"><span>${i+1}. ${s.name}</span><span class="lb-val text-red">${state.scores[s.id]?.C||0}</span></div>`
-            ).join('');
+            document.getElementById('lb-fast').innerHTML = fast.map((s,i) => `<div class="lb-item"><span>${i+1}. ${s.name}</span><span class="lb-val text-red">${state.scores[s.id]?.C||0}</span></div>`).join('');
         }
 
         function renderManageList() {
-            const el = document.getElementById('manageList');
-            el.innerHTML = state.students.map(s => 
-                `<div style="padding:10px; border-bottom:1px solid #333; display:flex; justify-content:space-between;">
-                    ${s.name}
-                    <button onclick="deleteStudent('${s.id}')" style="color:red; background:none; border:none; cursor:pointer;">Del</button>
-                </div>`
-            ).join('');
+            document.getElementById('manageList').innerHTML = state.students.map(s => `<div style="padding:10px; border-bottom:1px solid #333; display:flex; justify-content:space-between;">${s.name}<button onclick="deleteStudent('${s.id}')" style="color:red; background:none; border:none; cursor:pointer;">Del</button></div>`).join('');
         }
         
-        function deleteStudent(id) {
-            if(!confirm('Remove student?')) return;
-            state.students = state.students.filter(s => s.id !== id);
-            delete state.scores[id];
-            save();
-        }
+        function deleteStudent(id) { if(!confirm('Remove student?')) return; state.students = state.students.filter(s => s.id !== id); delete state.scores[id]; save(); }
 
-        // --- STARTUP ---
         renderTimerDisplay();
     </script>
 </body>
